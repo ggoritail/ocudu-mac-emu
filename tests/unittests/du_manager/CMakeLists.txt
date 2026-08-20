@@ -130,3 +130,33 @@ target_link_libraries(emulated_channel_test ocudu_mac_emu gtest ocudu_gtest_main
 target_include_directories(emulated_channel_test PRIVATE ${CMAKE_SOURCE_DIR})
 gtest_discover_tests(emulated_channel_test)
 
+add_executable(macemu_protocol_test macemu_protocol_test.cpp)
+target_link_libraries(macemu_protocol_test ocudu_mac_emu gtest ocudu_gtest_main)
+target_include_directories(macemu_protocol_test PRIVATE ${CMAKE_SOURCE_DIR})
+gtest_discover_tests(macemu_protocol_test)
+
+add_executable(macemu_transport_test macemu_transport_test.cpp)
+target_link_libraries(macemu_transport_test ocudu_mac_emu gtest ocudu_gtest_main)
+target_include_directories(macemu_transport_test PRIVATE ${CMAKE_SOURCE_DIR})
+# The tests in this binary share one UDP port block, so ctest must not run them concurrently with each
+# other. Different binaries use different blocks and different lock names, so they still run in parallel.
+gtest_discover_tests(macemu_transport_test PROPERTIES RESOURCE_LOCK macemu_transport_test_udp)
+
+add_executable(macemu_downlink_translator_test macemu_downlink_translator_test.cpp)
+target_link_libraries(macemu_downlink_translator_test ocudu_mac_emu gtest ocudu_gtest_main)
+target_include_directories(macemu_downlink_translator_test PRIVATE ${CMAKE_SOURCE_DIR})
+# The tests in this binary share one UDP port block, so ctest must not run them concurrently with each
+# other. Different binaries use different blocks and different lock names, so they still run in parallel.
+gtest_discover_tests(macemu_downlink_translator_test PROPERTIES RESOURCE_LOCK macemu_downlink_translator_test_udp)
+
+add_executable(macemu_uplink_translator_test macemu_uplink_translator_test.cpp)
+target_link_libraries(macemu_uplink_translator_test ocudu_mac_emu gtest ocudu_gtest_main)
+target_include_directories(macemu_uplink_translator_test PRIVATE ${CMAKE_SOURCE_DIR})
+gtest_discover_tests(macemu_uplink_translator_test)
+
+add_executable(macemu_softue_phy_test macemu_softue_phy_test.cpp)
+target_link_libraries(macemu_softue_phy_test ocudu_mac_emu gtest ocudu_gtest_main)
+target_include_directories(macemu_softue_phy_test PRIVATE ${CMAKE_SOURCE_DIR})
+# The tests in this binary share one UDP port block, so ctest must not run them concurrently with each
+# other. Different binaries use different blocks and different lock names, so they still run in parallel.
+gtest_discover_tests(macemu_softue_phy_test PROPERTIES RESOURCE_LOCK macemu_softue_phy_test_udp)
