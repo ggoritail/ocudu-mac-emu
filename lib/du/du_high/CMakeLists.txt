@@ -4,6 +4,7 @@
 
 
 add_subdirectory(du_manager)
+add_subdirectory(mac_emu)
 add_subdirectory(test_mode)
 
 add_library(ocudu_du_high STATIC

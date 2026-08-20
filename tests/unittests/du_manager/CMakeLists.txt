@@ -114,3 +114,19 @@ add_executable(asn1_sib1_sched_info_test asn1_sib1_sched_info_test.cpp)
 target_include_directories(asn1_sib1_sched_info_test PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries(asn1_sib1_sched_info_test du_manager_converters ocudu_du_manager ocudu_support ocudulog gtest gtest_main)
 gtest_discover_tests(asn1_sib1_sched_info_test)
+
+add_executable(mac_emu_slot_clock_test mac_emu_slot_clock_test.cpp)
+target_link_libraries(mac_emu_slot_clock_test ocudu_mac_emu gtest ocudu_gtest_main)
+target_include_directories(mac_emu_slot_clock_test PRIVATE ${CMAKE_SOURCE_DIR})
+gtest_discover_tests(mac_emu_slot_clock_test)
+
+add_executable(fading_process_test fading_process_test.cpp)
+target_link_libraries(fading_process_test ocudu_mac_emu gtest ocudu_gtest_main)
+target_include_directories(fading_process_test PRIVATE ${CMAKE_SOURCE_DIR})
+gtest_discover_tests(fading_process_test)
+
+add_executable(emulated_channel_test emulated_channel_test.cpp)
+target_link_libraries(emulated_channel_test ocudu_mac_emu gtest ocudu_gtest_main)
+target_include_directories(emulated_channel_test PRIVATE ${CMAKE_SOURCE_DIR})
+gtest_discover_tests(emulated_channel_test)
+
