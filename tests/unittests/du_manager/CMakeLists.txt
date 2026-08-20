@@ -130,6 +130,11 @@ target_link_libraries(emulated_channel_test ocudu_mac_emu gtest ocudu_gtest_main
 target_include_directories(emulated_channel_test PRIVATE ${CMAKE_SOURCE_DIR})
 gtest_discover_tests(emulated_channel_test)
 
+add_executable(macemu_channel_scenario_test macemu_channel_scenario_test.cpp)
+target_link_libraries(macemu_channel_scenario_test ocudu_macemu_split6_plugin gtest ocudu_gtest_main)
+target_include_directories(macemu_channel_scenario_test PRIVATE ${CMAKE_SOURCE_DIR})
+gtest_discover_tests(macemu_channel_scenario_test)
+
 add_executable(macemu_protocol_test macemu_protocol_test.cpp)
 target_link_libraries(macemu_protocol_test ocudu_mac_emu gtest ocudu_gtest_main)
 target_include_directories(macemu_protocol_test PRIVATE ${CMAKE_SOURCE_DIR})

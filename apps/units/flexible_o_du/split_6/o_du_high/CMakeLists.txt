@@ -13,10 +13,22 @@ set(SOURCES
 
 add_library(ocudu_split6_plugin STATIC split6_plugin_dummy.cpp)
 
+add_subdirectory(macemu)
+
 add_library(ocudu_flexible_o_du_split_6 STATIC ${SOURCES})
 target_include_directories(ocudu_flexible_o_du_split_6 PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries(ocudu_flexible_o_du_split_6
                                                     ocudu_o_du
                                                     ocudu_o_du_high_unit_helpers
                                                     ocudu_split6_plugin
+                                                    ocudu_metrics_json_generators)
+
+# The same unit with no plugin bound. create_split6_plugin() is left undefined so the consumer chooses the
+# implementation; linking a plugin library alongside ocudu_flexible_o_du_split_6 cannot work, because the dummy
+# arrives through that target's own dependencies and satisfies the symbol first.
+add_library(ocudu_flexible_o_du_split_6_unbound STATIC ${SOURCES})
+target_include_directories(ocudu_flexible_o_du_split_6_unbound PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries(ocudu_flexible_o_du_split_6_unbound
+                                                    ocudu_o_du
+                                                    ocudu_o_du_high_unit_helpers
                                                     ocudu_metrics_json_generators)
