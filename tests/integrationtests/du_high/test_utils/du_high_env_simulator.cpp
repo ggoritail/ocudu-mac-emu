@@ -89,13 +89,14 @@ du_high_env_simulator::du_high_env_simulator(du_high_env_sim_params params) :
 
 du_high_env_simulator::du_high_env_simulator(const du_high_configuration& du_hi_cfg_,
                                              bool                         auto_start,
-                                             bool                         active_cells_on_start) :
+                                             bool                         active_cells_on_start,
+                                             mac_result_notifier*         phy_adapter_override) :
   broker(create_io_broker(io_broker_type::epoll)),
   timer_ctrl(odu::create_du_high_clock_controller(timers, *broker, *workers.time_exec)),
   cu_notifier(workers.test_worker, active_cells_on_start),
   du_metrics(workers.test_worker),
   du_high_cfg(du_hi_cfg_),
-  du_hi_dependencies([this]() {
+  du_hi_dependencies([this, phy_adapter_override]() {
     init_loggers();
     du_high_dependencies dependencies;
     dependencies.exec_mapper        = workers.exec_mapper.get();
@@ -103,7 +104,7 @@ du_high_env_simulator::du_high_env_simulator(const du_high_configuration& du_hi_
     dependencies.f1u_teid_allocator = &f1u_teid_allocator;
     dependencies.f1u_gw             = &cu_up_sim;
     dependencies.du_notifier        = &du_metrics;
-    dependencies.phy_adapter        = &phy;
+    dependencies.phy_adapter        = phy_adapter_override != nullptr ? phy_adapter_override : &phy;
     dependencies.timer_ctrl         = timer_ctrl.get();
     dependencies.mac_p              = &mac_pcap;
     dependencies.rlc_p              = &rlc_pcap;

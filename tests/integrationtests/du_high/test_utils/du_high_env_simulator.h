@@ -45,7 +45,8 @@ public:
   du_high_env_simulator(du_high_env_sim_params params = du_high_env_sim_params{});
   explicit du_high_env_simulator(const du_high_configuration& du_hi_cfg,
                                  bool                         auto_start            = true,
-                                 bool                         active_cells_on_start = true);
+                                 bool                         active_cells_on_start = true,
+                                 mac_result_notifier*         phy_adapter_override  = nullptr);
   virtual ~du_high_env_simulator();
 
   bool add_ue(rnti_t rnti, du_cell_index_t cell_index = to_du_cell_index(0));

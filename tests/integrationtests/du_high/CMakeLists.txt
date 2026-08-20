@@ -41,3 +41,18 @@ target_include_directories(mac_test_mode_adapter_test PRIVATE ${CMAKE_SOURCE_DIR
 add_test(mac_test_mode_adapter_test mac_test_mode_adapter_test)
 
 add_subdirectory(ntn)
+
+add_executable(macemu_softue_du_high_test macemu_softue_du_high_test.cpp)
+target_link_libraries(macemu_softue_du_high_test
+        ocudu_du_high
+        du_high_worker_manager
+        ocudu_du_high_unit_helpers
+        ocudu_gateway
+        ocudu_mac_emu
+        ocudu_mac_to_fapi_p7_sector_fastpath_adaptor
+        gtest
+        ocudu_gtest_main)
+target_include_directories(macemu_softue_du_high_test PRIVATE ${CMAKE_SOURCE_DIR})
+# The tests in this binary share one UDP port block, so ctest must not run them concurrently with each
+# other. Different binaries use different blocks and different lock names, so they still run in parallel.
+gtest_discover_tests(macemu_softue_du_high_test PROPERTIES RESOURCE_LOCK macemu_softue_du_high_test_udp)
